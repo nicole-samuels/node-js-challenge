@@ -5,13 +5,12 @@ const { buffer } = require('stream/consumers')
 
     stream.write('id,name,age\n')
 
-
 function writeFile(){
     
-    for(let i = 0; i < 1e2; i++ ){
+    for(let i = 0; i < 1e7; i++ ){
     
         // const fileSize = fs.statSync('big_file.csv').size / (1024 * 1000)
-        const buffer = stream.write(`${i},name${i},age${Math.ceil(Math.random() * 85)}\n`)
+        const buffer = stream.write(`${i},name${i},age${Math.ceil(Math.random() * 50)}\n`)
     }
     if (!buffer) {
        stream.once('drain', write)

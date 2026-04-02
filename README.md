@@ -13,3 +13,15 @@ Write a script using Node Streams (fs.createReadStream) to transform the file li
  - You must use the stream API (or a library like csv-parser that uses streams internally).
 
  - You must include e.g. process.memoryUsage() logs at the end to prove you didn't spike the RAM
+
+## Setup
+
+Run 
+```
+node generate_big_file.js
+```
+Then run
+
+```
+node main.js
+```

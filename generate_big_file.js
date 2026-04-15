@@ -1,23 +1,39 @@
 const fs = require('fs') 
-const { buffer } = require('stream/consumers')
 
-    const stream = fs.createWriteStream('big_file.csv')
-
-    stream.write('id,name,age\n')
-
-function writeFile(){
-    
-    for(let i = 0; i < 1e7; i++ ){
-    
-        // const fileSize = fs.statSync('big_file.csv').size / (1024 * 1000)
-        const buffer = stream.write(`${i},name${i},age${Math.ceil(Math.random() * 50)}\n`)
-    }
-    if (!buffer) {
-       stream.once('drain', write)
-    } else {
-        stream.end(() => {
-        console.log('Finished writing to file')})
-    }
+function logMemory(){
+    console.log(`Memory: ${process.memoryUsage().rss / 1024 / 1024} MB`)
 }
 
-writeFile()
+async function writeCsvInMemory(){
+    const writeStream = fs.createWriteStream('big_file.csv')
+    
+    writeStream.on("error", (error) => console.error("Error writing to the stream: ", error))
+    .on("drain", writeData)
+    .write('id,name,age\n')
+
+    let current = 0;
+
+    function writeData(){
+        const max = 10_000_000;
+
+        while(current < max) {
+            const canContinue = writeStream.write(`${current},name${current},age${Math.ceil(Math.random() * 50)}\n`);
+            current++
+
+            if(!canContinue){
+                console.log('Draining..');
+                break
+            }
+
+            if (current >= max) {
+                logMemory();
+                writeStream.end();
+                break;
+            }
+        }
+    }
+    writeData();
+}
+
+writeCsvInMemory()
+

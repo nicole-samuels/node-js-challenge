@@ -7,13 +7,6 @@ function csvToJSON(fileName){
 
     const filePath = path.join(__dirname, fileName)
 
-    // const fileSize = fs.statSync(filePath).size 
-    // const fileSizeMB = (fileSize / 1024 / 1024 ).toFixed(2)
-    
-    // // if(fileSizeMB > maxFileSize){
-    // //     throw new Error(`File '${fileName}' is too large (${fileSizeMB}MB) to process with fs.readFileSync. Use streams instead.`)
-    // // }
-
     const initialRSS = process.memoryUsage().rss / 1024 / 1024;
 
     // Load file and convert to JSON

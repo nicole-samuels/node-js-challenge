@@ -4,7 +4,7 @@ function logMemory(){
     console.log(`Memory: ${process.memoryUsage().rss / 1024 / 1024} MB`)
 }
 
-async function writeCsvInMemory(){
+function writeCsvInMemory(){
     const writeStream = fs.createWriteStream('big_file.csv')
     
     writeStream.on("error", (error) => console.error("Error writing to the stream: ", error))

@@ -1,7 +1,5 @@
-const { error } = require('console')
 const fs = require('fs')
 const path = require('path')
-
 
 function csvToJSON(fileName){
 
@@ -9,7 +7,7 @@ function csvToJSON(fileName){
 
     const initialRSS = process.memoryUsage().rss / 1024 / 1024;
 
-    // Load file and convert to JSON
+    //** Start of csv file read - currently exceeding our RAM limit! */
     const contents = fs.readFileSync(filePath, 'utf-8')
     const rows = contents.split('\n').filter((row)=> !isNaN(row[0])).map((row)=>row.split(','))
     const header = contents.split('\n')[0].split(',')
@@ -28,6 +26,7 @@ function csvToJSON(fileName){
      result.push(object);
     
     }
+    //** End of csv file read */
 
     const finalRSS = process.memoryUsage().rss / 1024 / 1024;
 
@@ -40,16 +39,13 @@ function csvToJSON(fileName){
     const totalRamLimit = 512; 
     if (finalRSS > totalRamLimit) {
         throw new Error(`CRASH: Process used ${finalRSS.toFixed(2)}MB, exceeding the ${totalRamLimit}MB RAM limit! Please use streams instead`);
+    }else {
+        console.log(`Success! Process meets the ${totalRamLimit}MB RAM limit.`);
     }
-  //return result - JavaScript object
-    return JSON.stringify(result); //JSON
 }
 
 try {
-
     csvToJSON('./big_file.csv')
-    
 } catch (error) {
-
     console.error('Heap Error: ', error.message)
 }
